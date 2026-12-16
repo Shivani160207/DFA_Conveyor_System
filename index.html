@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Conveyor Sorting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="header-icon">🏭</div>
+        <div>
+            <h1>Smart Conveyor Sorting System</h1>
+            <p>DFA for Binary Numbers Divisible by 3</p>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <div class="project-tag">Theory of Computation Microproject</div>
+        <button type="button" id="presentationButton" class="header-button">
+            ⛶ Presentation Mode
+        </button>
+        <button type="button" id="resetSystemButton" class="header-button">
+            ↻ Reset System
+        </button>
+    </div>
+</header>
+
+<main id="mainContent">
+
+    <section class="panel">
+        <h2>⌨️ Enter Binary Number</h2>
+
+        <form id="binaryForm">
+            <div class="input-row">
+                <input
+                    type="text"
+                    id="binaryInput"
+                    placeholder="Enter binary number, e.g. 110"
+                    maxlength="64"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Binary number"
+                >
+                <button type="submit" id="runButton">▶ Run DFA</button>
+            </div>
+        </form>
+
+        <p id="error" role="alert"></p>
+
+        <div class="examples">
+            <span>Try examples:</span>
+            <button type="button" class="example-btn" data-binary="11">11</button>
+            <button type="button" class="example-btn" data-binary="110">110</button>
+            <button type="button" class="example-btn" data-binary="1001">1001</button>
+            <button type="button" class="example-btn" data-binary="101">101</button>
+            <button type="button" class="example-btn" data-binary="111">111</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>⚙️ DFA Processing</h2>
+
+        <div class="status-grid">
+            <div class="status-item">
+                <span>Current State</span>
+                <strong id="state">q0</strong>
+            </div>
+            <div class="status-item">
+                <span>Bits Processed</span>
+                <strong id="bits">-</strong>
+            </div>
+            <div class="status-item">
+                <span>Final State</span>
+                <strong id="finalState">-</strong>
+            </div>
+            <div class="status-item">
+                <span>Decision</span>
+                <strong id="result">Waiting</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="panel" id="statisticsPanel">
+        <div class="section-heading">
+            <div>
+                <h2>📊 Live Sorting Statistics</h2>
+                <p class="muted">Updates after each completed valid input.</p>
+            </div>
+            <button type="button" id="resetStatsButton" class="secondary-button">
+                ↻ Reset Statistics
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <article class="stat-card accepted-card">
+                <div class="stat-icon">✓</div>
+                <div>
+                    <span>Accepted</span>
+                    <strong id="acceptedCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card rejected-card">
+                <div class="stat-icon">✕</div>
+                <div>
+                    <span>Rejected</span>
+                    <strong id="rejectedCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card total-card">
+                <div class="stat-icon">📦</div>
+                <div>
+                    <span>Total Processed</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card rate-card">
+                <div class="stat-icon">%</div>
+                <div>
+                    <span>Acceptance Rate</span>
+                    <strong id="acceptanceRate">0%</strong>
+                </div>
+            </article>
+        </div>
+
+        <div class="rate-section">
+            <div class="rate-label">
+                <span>Accepted vs. rejected</span>
+                <strong id="rateSummary">0 accepted / 0 rejected</strong>
+            </div>
+            <div class="rate-track">
+                <div id="acceptanceBar" class="rate-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DFA DIAGRAM -->
+    <section class="panel">
+        <h2>🔁 Interactive DFA State Diagram</h2>
+        <p class="diagram-note">
+            Follow the state transitions as each binary digit is processed.
+        </p>
+
+        <div class="dfa-container">
+            <svg id="dfaDiagram"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 760 300"
+                 role="img"
+                 aria-label="DFA for binary numbers divisible by three">
+
+                <defs>
+                    <marker id="dfaArrow"
+                            markerWidth="8"
+                            markerHeight="8"
+                            refX="6"
+                            refY="3"
+                            orient="auto">
+                        <path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/>
+                    </marker>
+                </defs>
+
+                <path d="M12 145 H76" class="transition"/>
+
+                <path d="M108 109 C70 34 190 34 152 109"
+                      class="transition"/>
+                <text x="130" y="43" class="edge-label">0</text>
+
+                <path d="M183 145 H327" class="transition"/>
+                <text x="255" y="132" class="edge-label">1</text>
+
+                <path d="M327 178 Q255 265 183 178"
+                      class="transition"/>
+                <text x="255" y="253" class="edge-label">1</text>
+
+                <path d="M413 140 Q485 83 557 140"
+                      class="transition"/>
+                <text x="485" y="93" class="edge-label">0</text>
+
+                <path d="M557 182 Q485 239 413 182"
+                      class="transition"/>
+                <text x="485" y="239" class="edge-label">0</text>
+
+                <path d="M588 109 C550 34 670 34 632 109"
+                      class="transition"/>
+                <text x="610" y="43" class="edge-label">1</text>
+
+                <circle id="state-q0"
+                        class="dfa-state state-circle accepting"
+                        cx="140" cy="145" r="42"/>
+
+                <circle cx="140" cy="145" r="34" class="inner-circle"/>
+
+                <circle id="state-q1"
+                        class="dfa-state state-circle"
+                        cx="370" cy="160" r="42"/>
+
+                <circle id="state-q2"
+                        class="dfa-state state-circle"
+                        cx="600" cy="145" r="42"/>
+
+                <text x="140" y="142" class="state-name">q0</text>
+                <text x="140" y="160" class="state-caption">Remainder 0</text>
+
+                <text x="370" y="157" class="state-name">q1</text>
+                <text x="370" y="175" class="state-caption">Remainder 1</text>
+
+                <text x="600" y="142" class="state-name">q2</text>
+                <text x="600" y="160" class="state-caption">Remainder 2</text>
+            </svg>
+        </div>
+
+        <p id="diagramStatus" aria-live="polite">Initial state: q0</p>
+        <p class="diagram-note">
+            q0 is the accepting state. The input is accepted only if the machine finishes in q0.
+        </p>
+    </section>
+
+    <!-- CONVEYOR -->
+    <section class="factory">
+        <div class="factory-heading">
+            <h2>🏭 Live Conveyor Sorting Floor</h2>
+            <p>Packages are sorted according to the DFA decision.</p>
+        </div>
+
+        <div class="factory-monitor">
+            <h3>DFA Control Panel</h3>
+            <p>Input: <strong id="screenInput">-</strong></p>
+            <p>Current state: <strong id="screenState">q0</strong></p>
+            <p>Bits processed: <strong id="screenBits">-</strong></p>
+            <p>Final state: <strong id="screenFinal">-</strong></p>
+            <p>Result: <strong id="screenResult">Waiting</strong></p>
+        </div>
+
+        <div class="package" id="package">110</div>
+
+        <div class="gate allow" id="allowGate">
+            <span class="gate-label">ALLOW</span>
+            <span class="gate-light"></span>
+        </div>
+
+        <div class="gate reject" id="rejectGate">
+            <span class="gate-label">REJECT</span>
+            <span class="gate-light"></span>
+        </div>
+
+        <div class="conveyor"></div>
+
+        <div class="factory-footer">
+            <span>INPUT</span>
+            <span>DESTINATION: ALLOW / REJECT</span>
+        </div>
+    </section>
+
+    <!-- SORTING HISTORY -->
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <h2>🧾 Recent Sorting History</h2>
+                <p class="muted">The five most recently completed inputs.</p>
+            </div>
+        </div>
+
+        <div class="history-table-wrap">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Binary Input</th>
+                        <th>Final State</th>
+                        <th>Decimal</th>
+                        <th>Decision</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="4" class="empty-history">
+                            No completed inputs yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- TRANSITIONS -->
+    <section class="panel">
+        <h2>📋 Step-by-Step Transitions</h2>
+        <p class="diagram-note">
+            Each row shows the state change caused by an input bit.
+        </p>
+        <div id="steps" aria-live="polite">
+            Enter a binary number and click Run DFA to begin.
+        </div>
+    </section>
+
+    <!-- THEORY -->
+    <section class="panel theory-panel">
+        <h2>📘 How the DFA Works</h2>
+
+        <p>
+            A Deterministic Finite Automaton reads a binary string from
+            left to right and changes states according to each input bit.
+        </p>
+
+        <div class="theory-grid">
+            <div class="theory-item">
+                <strong>q0</strong>
+                <p>Remainder 0 — accepting state</p>
+            </div>
+            <div class="theory-item">
+                <strong>q1</strong>
+                <p>Remainder 1</p>
+            </div>
+            <div class="theory-item">
+                <strong>q2</strong>
+                <p>Remainder 2</p>
+            </div>
+        </div>
+
+        <h3>Transition rule</h3>
+        <p class="formula">
+            New remainder = (2 × current remainder + input bit) mod 3
+        </p>
+
+        <p>
+            If the final state is q0, the binary number is divisible by 3
+            and is accepted. Otherwise, it is rejected.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Theory of Computation Microproject | DFA-Based Binary Divisibility Checker</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
